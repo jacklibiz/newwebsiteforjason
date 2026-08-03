@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integrity Renovations & Designs | Augusta's Premier Remodeler</title>
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HomeAndConstructionBusiness",
+      "name": "Integrity Renovations and Designs, LLC",
+      "url": "https://integrityrnd.com",
+      "logo": "https://pfst.cf2.poecdn.net/base/image/bdde33109217eead3f20e58a927401ee89d48116c5796135c3133c3711a4a88d?w=2048&h=900",
+      "contactPoint": { "@type": "ContactPoint", "telephone": "+17066317935", "contactType": "customer service" },
+      "address": { "@type": "PostalAddress", "streetAddress": "113 Highview Dr", "addressLocality": "Martinez", "addressRegion": "GA", "postalCode": "30907", "addressCountry": "US" },
+      "geo": { "@type": "GeoCoordinates", "latitude": 33.516, "longitude": -82.100 },
+      "areaServed": ["Augusta, GA", "Evans, GA", "Martinez, GA", "North Augusta, SC"],
+      "priceRange": "$$$",
+      "sameAs": ["https://www.facebook.com/people/Integrity-Renovations-and-Designs/61586637885378/"]
+    }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: { DEFAULT: '#121212', soft: '#1a1a1a' },
+                        stone: { DEFAULT: '#F4F1EC', dark: '#E8E3DA', light: '#FBFAF8' },
+                        bronze: { DEFAULT: '#99846C', light: '#B9A487', dark: '#6F5F4D' }
+                    },
+                    fontFamily: {
+                        serif: ['Fraunces', 'serif'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* ---- Base & GHL Overrides ---- */
+        * { font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: #FBFAF8; color: #121212; overflow-x: hidden; }
+        .font-serif { font-family: 'Fraunces', serif; }
+        
+        .c-html, .inner-content, .col-md-12, .row-main, .section-main {
+            padding: 0 !important; margin: 0 !important; max-width: 100% !important; width: 100% !important;
+        }
+
+        /* ---- Animations ---- */
+        .reveal { opacity: 0; transform: translateY(30px); transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .stagger > *:nth-child(1) { transition-delay: 0.1s; }
+        .stagger > *:nth-child(2) { transition-delay: 0.2s; }
+        .stagger > *:nth-child(3) { transition-delay: 0.3s; }
+        .stagger > *:nth-child(4) { transition-delay: 0.4s; }
+
+        /* ---- Nav ---- */
+        #main-nav.scrolled {
+            background: rgba(251, 250, 248, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* ---- Typography ---- */
+        .display-xl { font-size: clamp(3rem, 8vw, 7rem); line-height: 0.95; letter-spacing: -0.04em; font-weight: 400; }
+        .display-lg { font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.05; letter-spacing: -0.03em; font-weight: 400; }
+        .eyebrow { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; }
+
+        /* ---- Interactions ---- */
+        .link-underline { position: relative; }
+        .link-underline::after {
+            content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 1px;
+            background: currentColor; transform: scaleX(0); transform-origin: right;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .link-underline:hover::after { transform: scaleX(1); transform-origin: left; }
+
+        .img-reveal-wrap { overflow: hidden; }
+        .img-reveal-wrap img { transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1); }
+        .img-reveal-wrap:hover img { transform: scale(1.05); }
+
+        .btn-bronze {
+            background: #121212; color: #FBFAF8; transition: all 0.4s ease;
+            display: inline-flex; align-items: center; gap: 0.75rem;
+            padding: 1rem 2rem; border-radius: 999px; font-weight: 500;
+        }
+        .btn-bronze:hover { background: #99846C; transform: translateY(-2px); }
+
+        /* ---- Masonry ---- */
+        .masonry-grid { column-count: 1; column-gap: 1.5rem; }
+        @media (min-width: 768px) { .masonry-grid { column-count: 2; } }
+        @media (min-width: 1024px) { .masonry-grid { column-count: 3; } }
+        .masonry-item { break-inside: avoid; margin-bottom: 1.5rem; }
+
+        /* ---- Custom Cursor/Scrollbars hidden on mobile ---- */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #F4F1EC; }
+        ::-webkit-scrollbar-thumb { background: #99846C; border-radius: 0; }
+
+        /* ---- Mobile Sticky ---- */
+        .mobile-bar { box-shadow: 0 -10px 30px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-[1600px] mx-auto px-6 md:px-12 py-5 flex justify-between items-center">
+            <a href="#home" class="flex items-center gap-3">
+                <img src="https://pfst.cf2.poecdn.net/base/image/01b762244f3a978a7c03cc4e0fbef571d09b4bab5119bd53ad70d95fcbc3b9a4?w=1320&h=1298" alt="Logo" class="h-10 w-10 rounded-full object-cover">
+                <div class="flex flex-col leading-none">
+                    <span class="font-serif text-lg tracking-tight">Integrity</span>
+                    <span class="text-[10px] tracking-[0.15em] text-bronze-dark uppercase">Renovations</span>
+                </div>
+            </a>
+            
+            <div class="hidden lg:flex items-center gap-10 text-sm">
+                <a href="#services" class="link-underline">Services</a>
+                <a href="#portfolio" class="link-underline">Projects</a>
+                <a href="#about" class="link-underline">Studio</a>
+                <a href="#process" class="link-underline">Process</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="tel:+17066317935" class="hidden md:flex items-center text-sm font-medium gap-2 link-underline">
+                    (706) 631-7935
+                </a>
+                <a href="#contact" class="hidden md:inline-flex btn-bronze text-sm py-3 px-6">
+                    Start a Project
+                </a>
+                <button id="menu-btn" class="lg:hidden p-2 -mr-2" aria-label="Menu">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-stone-light border-t border-stone-dark px-6 py-8 absolute top-full left-0 right-0 shadow-xl">
+            <div class="flex flex-col space-y-4 text-2xl font-serif">
+                <a href="#services" class="mobile-link py-2">Services</a>
+                <a href="#portfolio" class="mobile-link py-2">Projects</a>
+                <a href="#about" class="mobile-link py-2">Studio</a>
+                <a href="#process" class="mobile-link py-2">Process</a>
+                <a href="tel:+17066317935" class="mobile-link py-2 text-bronze-dark">(706) 631-7935</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative h-screen min-h-[700px] w-full overflow-hidden flex items-end">
+        <div class="absolute inset-0 z-0">
+            <img src="https://pfst.cf2.poecdn.net/base/image/e12118f2fb01e3996c9b2c327720e239af61c4e6d7338804046f245212568ec7?w=2400&h=1600" alt="Augusta Kitchen Remodel" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-ink/40"></div>
+        </div>
+
+        <div class="relative z-10 w-full max-w-[1600px] mx-auto px-6 md:px-12 pb-16 md:pb-24 text-stone-light">
+            <div class="max-w-4xl">
+                <p class="reveal eyebrow text-bronze-light mb-6 flex items-center gap-3">
+                    <span class="w-12 h-px bg-bronze-light"></span> Augusta, Georgia
+                </p>
+                <h1 class="reveal font-serif display-xl mb-8">
+                    Elevating homes with <em class="text-bronze-light font-light">timeless</em> craftsmanship.
+                </h1>
+                <div class="reveal flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+                    <a href="#contact" class="btn-bronze bg-stone-light text-ink hover:bg-bronze hover:text-stone-light">
+                        Book a Consultation <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#portfolio" class="text-sm font-medium flex items-center gap-2 link-underline">
+                        View Our Portfolio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Intro / Philosophy -->
+    <section class="py-24 md:py-40 bg-stone-light">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+            <div class="lg:col-span-7 reveal">
+                <p class="eyebrow text-bronze-dark mb-6">The Integrity Standard</p>
+                <h2 class="font-serif display-lg mb-10 text-ink">
+                    Premium quality, without the premium price tag.
+                </h2>
+                <div class="space-y-6 text-lg text-ink/70 leading-relaxed max-w-2xl font-light">
+                    <p>
+                        We believe great renovations shouldn't come at an unreasonable cost. Without the overhead of massive fleets and billboard campaigns, we invest where it truly matters — in quality materials, skilled craftsmen, and results you can see and feel every day.
+                    </p>
+                    <p class="text-ink font-medium font-serif italic text-xl">
+                        "The savings go directly to you."
+                    </p>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-5 grid grid-cols-2 gap-4 reveal">
+                <div class="img-reveal-wrap rounded-lg h-64 md:h-96 mt-12">
+                    <img src="https://pfst.cf2.poecdn.net/base/image/bcd21408576f02c729a5b860d41bc19a364f8e1cc90e7170fe8b33b38038dc0c?w=1536&h=2048" alt="Shower Tile" class="w-full h-full object-cover">
+                </div>
+                <div class="img-reveal-wrap rounded-lg h-64 md:h-96">
+                    <img src="https://pfst.cf2.poecdn.net/base/image/ef0757bb4821f52acc56a2ef250ef547c39f8aacb09524f299d1e56ded89b79d?w=765&h=1024" alt="Custom Tile" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services / Expertise (Asymmetric Grid) -->
+    <section id="services" class="py-24 md:py-40 bg-ink text-stone-light">
+        <div class="max-w-[1600px] mx-auto px-6 md:px-12">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 md:mb-24">
+                <div class="reveal">
+                    <p class="eyebrow text-bronze-light mb-6">Capabilities</p>
+                    <h2 class="font-serif display-lg">Comprehensive Design & Build</h2>
+                </div>
+                <p class="reveal text-stone-light/60 max-w-sm mt-6 md:mt-0 text-lg font-light leading-relaxed">
+                    From full kitchen transformations to bathroom upgrades and custom tile work. We handle every detail seamlessly.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
+                <!-- Large Feature -->
+                <div class="md:col-span-7 reveal group relative overflow-hidden rounded-xl h-[500px] md:h-[600px]">
+                    <img src="https://pfst.cf2.poecdn.net/base/image/42a51e4c55454578b3a97fd9c5792f7e134a5880316537943df7a418e0dc56e7?w=765&h=1024" alt="Kitchen Remodel" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-ink/90 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 md:p-12">
+                        <p class="eyebrow text-bronze-light mb-2">01 / Kitchens</p>
+                        <h3 class="font-serif text-3xl md:text-5xl mb-4">Kitchen Remodeling</h3>
+                        <p class="text-stone-light/70 max-w-md mb-6 hidden md:block">Complete transformations designed around how you live.</p>
+                        <a href="#contact" class="inline-flex items-center text-sm font-medium border-b border-stone-light/30 hover:border-bronze-light transition pb-1">
+                            Discuss Your Project <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Stack Right -->
+                <div class="md:col-span-5 grid grid-cols-1 gap-6 md:gap-8">
+                    <div class="reveal group relative overflow-hidden rounded-xl h-[230px] md:h-[286px]">
+                        <img src="https://pfst.cf2.poecdn.net/base/image/96ab4762775ced4ace405fc27ad7e7994311913c1020291d51e1fe640293b891?w=1536&h=2048" alt="Bath" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-ink/90 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-6 md:p-8">
+                            <p class="eyebrow text-bronze-light mb-2">02 / Baths</p>
+                            <h3 class="font-serif text-2xl md:text-3xl">Bathroom Renovations</h3>
+                        </div>
+                    </div>
+                    <div class="reveal group relative overflow-hidden rounded-xl h-[230px] md:h-[286px]">
+                        <img src="https://pfst.cf2.poecdn.net/base/image/ef0757bb4821f52acc56a2ef250ef547c39f8aacb09524f299d1e56ded89b79d?w=765&h=1024" alt="Tile" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-ink/90 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-6 md:p-8">
+                            <p class="eyebrow text-bronze-light mb-2">03 / Tile</p>
+                            <h3 class="font-serif text-2xl md:text-3xl">Custom Tile Installation</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bottom Row -->
+                <div class="md:col-span-4 reveal group relative overflow-hidden rounded-xl h-[300px]">
+                    <img src="https://pfst.cf2.poecdn.net/base/image/0c16bf8d1dfa1648d2d5784303713425cbb9d6f168495c628bf9a8c976e38255?w=2560&h=1707" alt="Painting" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-ink/90 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-6 md:p-8">
+                        <p class="eyebrow text-bronze-light mb-2">04 / Painting</p>
+                        <h3 class="font-serif text-2xl md:text-3xl">Interior & Exterior Painting</h3>
+                    </div>
+                </div>
+                <div class="md:col-span-4 reveal group relative overflow-hidden rounded-xl h-[300px]">
+                    <img src="https://pfst.cf2.poecdn.net/base/image/2a8c2f2e680014c3d44f1977a1f439d9568aec94a03b81652cd6bd9bfc7970d7?w=940&h=627" alt="Drywall" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-ink/90 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-6 md:p-8">
+                        <p class="eyebrow text-bronze-light mb-2">05 / Drywall</p>
+                        <h3 class="font-serif text-2xl md:text-3xl">Drywall & Texturing</h3>
+                    </div>
+                </div>
+                <div class="md:col-span-4 reveal group relative overflow-hidden rounded-xl h-[300px]">
+                    <img src="https://pfst.cf2.poecdn.net/base/image/2999ef4f80623aaef64cdee70ca8e353c1a293e758a80484b4d3506851ab8bad?w=765&h=1024" alt="Flooring" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-ink/90 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-6 md:p-8">
+                        <p class="eyebrow text-bronze-light mb-2">06 / Floors</p>
+                        <h3 class="font-serif text-2xl md:text-3xl">Subfloor & Flooring</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio / Gallery -->
+    <section id="portfolio" class="py-24 md:py-40 bg-stone-light">
+        <div class="max-w-[1600px] mx-auto px-6 md:px-12">
+            <div class="text-center mb-16 md:mb-24">
+                <p class="reveal eyebrow text-bronze-dark mb-6">Recent Work</p>
+                <h2 class="reveal font-serif display-lg text-ink">Selected Transformations</h2>
+            </div>
+
+            <div class="masonry-grid stagger">
+                <div class="masonry-item reveal group relative img-reveal-wrap rounded-lg">
+                    <img src="https://pfst.cf2.poecdn.net/base/image/96ab4762775ced4ace405fc27ad7e7994311913c1020291d51e1fe640293b891?w=1536&h=2048" alt="Bath" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 bg-ink/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
+                        <span class="text-stone-light font-serif text-xl">Bathroom Remodel</span>
+                    </div>
+                </div>
+                <div class="masonry-item reveal group relative img-reveal-wrap rounded-lg">
+                    <img src="https://pfst.cf2.poecdn.net/base/image/42a51e4c55454578b3a97fd9c5792f7e134a5880316537943df7a418e0dc56e7?w=765&h=1024" alt="Kitchen" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 bg-ink/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
+                        <span class="text-stone-light font-serif text-xl">Kitchen Transformation</span>
+                    </div>
+                </div>
+                <div class="masonry-item reveal group relative img-reveal-wrap rounded-lg">
+                    <img src="https://pfst.cf2.poecdn.net/base/image/bcd21408576f02c729a5b860d41bc19a364f8e1cc90e7170fe8b33b38038dc0c?w=1536&h=2048" alt="Shower" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 bg-ink/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
+                        <span class="text-stone-light font-serif text-xl">Shower & Tile Work</span>
+                    </div>
+                </div>
+                <div class="masonry-item reveal group relative img-reveal-wrap rounded-lg">
+                    <img src="https://pfst.cf2.poecdn.net/base/image/e114b4b4373bb8ea2877bcf14802ddb4e243d30f4c4bc74e16436223a0bad192?w=1536&h=2048" alt="Full Bath" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 bg-ink/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
+                        <span class="text-stone-light font-serif text-xl">Full Bathroom Renovation</span>
+                    </div>
+                </div>
+                <div class="masonry-item reveal group relative img-reveal-wrap rounded-lg">
+                    <img src="https://pfst.cf2.poecdn.net/base/image/2999ef4f80623aaef64cdee70ca8e353c1a293e758a80484b4d3506851ab8bad?w=765&h=1024" alt="Flooring" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 bg-ink/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
+                        <span class="text-stone-light font-serif text-xl">Flooring Installation</span>
+                    </div>
+                </div>
+                <div class="masonry-item reveal group relative img-reveal-wrap rounded-lg">
+                    <img src="https://pfst.cf2.poecdn.net/base/image/ef0757bb4821f52acc56a2ef250ef547c39f8aacb09524f299d1e56ded89b79d?w=765&h=1024" alt="Tile" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 bg-ink/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
+                        <span class="text-stone-light font-serif text-xl">Custom Tile Design</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Reveal -->
+            <div class="mt-24 max-w-5xl mx-auto reveal">
+                <div class="flex items-center justify-between mb-8 border-b border-ink/10 pb-4">
+                    <h3 class="font-serif text-2xl md:text-3xl">See a Renovation in Action</h3>
+                    <i data-lucide="play-circle" class="w-8 h-8 text-bronze-dark"></i>
+                </div>
+                <div class="rounded-xl overflow-hidden shadow-2xl border border-ink/5">
+                    <video controls playsinline preload="metadata" class="w-full aspect-video bg-ink" poster="https://pfst.cf2.poecdn.net/base/image/96ab4762775ced4ace405fc27ad7e7994311913c1020291d51e1fe640293b891?w=1536&h=2048">
+                        <source src="https://pfst.cf2.poecdn.net/base/video/b334f493d3a8cc34eea4e34241dbd0177424e26a41365e941ab4f854981a5ddf" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Studio -->
+    <section id="about" class="py-24 md:py-40 bg-stone-light border-t border-ink/5">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+            <div class="reveal order-2 lg:order-1">
+                <p class="eyebrow text-bronze-dark mb-6">Our Studio</p>
+                <h2 class="font-serif display-lg mb-10 text-ink">A foundation built on integrity.</h2>
+                <div class="space-y-6 text-lg text-ink/70 leading-relaxed font-light">
+                    <p>
+                        Integrity Renovations and Designs was founded on a simple principle: doing the job right. We take immense pride in providing the Augusta community with remodeling services that are as dependable as they are beautiful.
+                    </p>
+                    <p>
+                        Our craftsmen aren't just workers — they are a dedicated team whose growth is driven by the happiness of the families we serve. We are a company that values faith, country, and community.
+                    </p>
+                </div>
+                <div class="mt-12 flex items-center gap-12">
+                    <div>
+                        <p class="font-serif text-4xl text-bronze-dark">5-Star</p>
+                        <p class="text-xs text-ink/50 mt-2 uppercase tracking-widest">Google Rating</p>
+                    </div>
+                    <div class="w-px h-12 bg-ink/10"></div>
+                    <div>
+                        <p class="font-serif text-4xl text-bronze-dark">100%</p>
+                        <p class="text-xs text-ink/50 mt-2 uppercase tracking-widest">Satisfaction</p>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal order-1 lg:order-2 relative h-[500px] md:h-[700px] img-reveal-wrap rounded-xl">
+                <img src="https://pfst.cf2.poecdn.net/base/image/bcd21408576f02c729a5b860d41bc19a364f8e1cc90e7170fe8b33b38038dc0c?w=1536&h=2048" alt="Craftsmanship" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process" class="py-24 md:py-40 bg-ink text-stone-light">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+            <div class="mb-16 md:mb-24 max-w-3xl">
+                <p class="reveal eyebrow text-bronze-light mb-6">How We Work</p>
+                <h2 class="reveal font-serif display-lg">Simple, stress-free, & meticulous.</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+                <div class="reveal border-t border-stone-light/20 pt-8">
+                    <p class="font-serif text-6xl text-bronze-light/30 mb-4">01</p>
+                    <h3 class="font-serif text-2xl mb-4">Consultation</h3>
+                    <p class="text-stone-light/60 text-sm leading-relaxed">Give us a call or send a message — we'd love to hear about your project.</p>
+                </div>
+                <div class="reveal border-t border-stone-light/20 pt-8">
+                    <p class="font-serif text-6xl text-bronze-light/30 mb-4">02</p>
+                    <h3 class="font-serif text-2xl mb-4">Plan & Quote</h3>
+                    <p class="text-stone-light/60 text-sm leading-relaxed">We visit your home, understand your vision, and create a detailed plan with honest pricing.</p>
+                </div>
+                <div class="reveal border-t border-stone-light/20 pt-8">
+                    <p class="font-serif text-6xl text-bronze-light/30 mb-4">03</p>
+                    <h3 class="font-serif text-2xl mb-4">Renovation</h3>
+                    <p class="text-stone-light/60 text-sm leading-relaxed">Our dedicated craftsmen bring your vision to life with premium materials and meticulous care.</p>
+                </div>
+                <div class="reveal border-t border-stone-light/20 pt-8">
+                    <p class="font-serif text-6xl text-bronze-light/30 mb-4">04</p>
+                    <h3 class="font-serif text-2xl mb-4">Walkthrough</h3>
+                    <p class="text-stone-light/60 text-sm leading-relaxed">We walk through every detail together — your happiness is how we measure success.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / Contact -->
+    <section id="contact" class="py-24 md:py-40 bg-stone-light">
+        <div class="max-w-[1200px] mx-auto px-6 md:px-12 text-center">
+            <p class="reveal eyebrow text-bronze-dark mb-8">Let's Talk</p>
+            <h2 class="reveal font-serif display-lg text-ink mb-12 max-w-3xl mx-auto">
+                Ready to start your project?
+            </h2>
+            <a href="https://integrityrnd.com/form" class="reveal btn-bronze text-base md:text-lg mb-16">
+                Get Your Free Quote <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+            </a>
+
+            <div class="reveal grid grid-cols-1 md:grid-cols-3 gap-8 mt-20 border-t border-ink/10 pt-12 max-w-4xl mx-auto">
+                <a href="tel:+17066317935" class="group">
+                    <i data-lucide="phone" class="w-6 h-6 text-bronze-dark mx-auto mb-4"></i>
+                    <p class="text-xs uppercase tracking-widest text-ink/40 mb-2">Call Us</p>
+                    <p class="font-serif text-xl text-ink group-hover:text-bronze-dark transition">(706) 631-7935</p>
+                </a>
+                <a href="mailto:jasonlucas724@gmail.com" class="group">
+                    <i data-lucide="mail" class="w-6 h-6 text-bronze-dark mx-auto mb-4"></i>
+                    <p class="text-xs uppercase tracking-widest text-ink/40 mb-2">Email Us</p>
+                    <p class="font-serif text-xl text-ink group-hover:text-bronze-dark transition break-all">hello@integrityrnd.com</p>
+                </a>
+                <a href="https://www.facebook.com/people/Integrity-Renovations-and-Designs/61586637885378/" target="_blank" rel="noreferrer" class="group">
+                    <i data-lucide="facebook" class="w-6 h-6 text-bronze-dark mx-auto mb-4"></i>
+                    <p class="text-xs uppercase tracking-widest text-ink/40 mb-2">Follow Us</p>
+                    <p class="font-serif text-xl text-ink group-hover:text-bronze-dark transition">Facebook Page</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-ink text-stone-light/60 py-16">
+        <div class="max-w-[1600px] mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center gap-3 mb-6">
+                    <img src="https://pfst.cf2.poecdn.net/base/image/01b762244f3a978a7c03cc4e0fbef571d09b4bab5119bd53ad70d95fcbc3b9a4?w=1320&h=1298" alt="Logo" class="h-10 w-10 rounded-full object-cover">
+                    <div class="flex flex-col leading-none">
+                        <span class="font-serif text-lg tracking-tight text-stone-light">Integrity</span>
+                        <span class="text-[10px] tracking-[0.15em] text-bronze-light uppercase">Renovations & Designs</span>
+                    </div>
+                </div>
+                <p class="text-sm max-w-md leading-relaxed">
+                    Your trusted partner for honest, premium home transformations in the Augusta area.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-stone-light font-medium mb-5 text-sm uppercase tracking-widest">Explore</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="#services" class="hover:text-bronze-light transition">Services</a></li>
+                    <li><a href="#portfolio" class="hover:text-bronze-light transition">Projects</a></li>
+                    <li><a href="#about" class="hover:text-bronze-light transition">Studio</a></li>
+                    <li><a href="#contact" class="hover:text-bronze-light transition">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-stone-light font-medium mb-5 text-sm uppercase tracking-widest">Connect</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="tel:+17066317935" class="hover:text-bronze-light transition">(706) 631-7935</a></li>
+                    <li><a href="mailto:jasonlucas724@gmail.com" class="hover:text-bronze-light transition">hello@integrityrnd.com</a></li>
+                    <li><a href="https://www.facebook.com/people/Integrity-Renovations-and-Designs/61586637885378/" target="_blank" rel="noreferrer" class="hover:text-bronze-light transition">Facebook</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-[1600px] mx-auto px-6 md:px-12 mt-16 pt-8 border-t border-stone-light/10 flex flex-col md:flex-row justify-between items-center text-xs">
+            <p>&copy; <span id="current-year">2024</span> Integrity Renovations and Designs, LLC. All rights reserved.</p>
+            <div class="mt-4 md:mt-0 flex gap-6">
+                <a href="https://integrityrnd.com/privacy-policy" class="hover:text-bronze-light transition">Privacy Policy</a>
+                <a href="https://integrityrnd.com/terms-and-conditions" class="hover:text-bronze-light transition">Terms & Conditions</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky CTA -->
+    <div class="mobile-bar fixed bottom-0 left-0 right-0 z-40 md:hidden bg-stone-light/95 backdrop-blur-md py-4 px-6 flex items-center justify-between" id="mobile-sticky-bar" style="display:none;">
+        <a href="tel:+17066317935" class="flex items-center text-sm font-medium gap-2 link-underline">
+            <i data-lucide="phone" class="w-4 h-4 text-bronze-dark"></i> Call Us
+        </a>
+        <a href="https://integrityrnd.com/form" class="btn-bronze text-sm py-2.5 px-6">
+            Free Quote <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+    </div>
+
+<script>
+    lucide.createIcons();
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Mobile Menu
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Scroll Animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Nav Scroll State
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            nav.classList.add('scrolled');
+        } else {
+            nav.classList.remove('scrolled');
+        }
+    });
+
+    // Mobile Sticky Bar
+    const stickyBar = document.getElementById('mobile-sticky-bar');
+    const hero = document.getElementById('home');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > hero.offsetHeight) {
+            stickyBar.style.display = 'flex';
+        } else {
+            stickyBar.style.display = 'none';
+        }
+    });
+
+    setTimeout(() => lucide.createIcons(), 100);
+</script>
+</body>
+</html>
